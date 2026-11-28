@@ -21,7 +21,6 @@ public static class Patch_DamageWorker_AddInjury_FinalizeAndAddInjury
         __state = true;
     }
 
-    // Decrements only when the prefix ran.
     public static void Finalizer(bool __state)
     {
         if (__state)

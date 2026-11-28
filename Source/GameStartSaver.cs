@@ -60,7 +60,7 @@ public class GameStartSaver : GameComponent
         Game game = Current.Game;
         string fileName = GenFile.SanitizedFileName(StartSaveName);
 
-        // Deferred rather than saved inline, the way vanilla's autosave does it.
+        // Deferred like vanilla's autosave.
         LongEventHandler.QueueLongEvent(delegate
         {
             if (SaveService.TrySave(game, fileName))
