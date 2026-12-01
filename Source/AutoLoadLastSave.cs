@@ -12,6 +12,9 @@ public static class AutoLoadLastSave
     private static bool skipped;
     private static float? promptEndsAt;
     private static bool reportedWindows;
+    private static string? saveName;
+    private static int promptSeconds = -1;
+    private static string promptText = "";
 
     public static void ObserveInput()
     {
@@ -91,6 +94,12 @@ public static class AutoLoadLastSave
             return;
         }
 
+        if (saveName == null && !FindLatestSave())
+        {
+            skipped = true;
+            return;
+        }
+
         if (settings.ShowAutoLoadPrompt)
         {
             promptEndsAt ??= Time.realtimeSinceStartup + settings.PromptSeconds;
@@ -104,28 +113,17 @@ public static class AutoLoadLastSave
         skipped = true;
         try
         {
-            FileInfo? latest = SavePolicies.LatestSave(GenFilePaths.AllSavedGameFiles);
-            if (latest == null)
-            {
-                Log.Message("[Save Options] No save found to load automatically.");
-                return;
-            }
-            if (ScribeMetaHeaderUtility.GameVersionOf(latest).NullOrEmpty())
-            {
-                Log.Message($"[Save Options] '{latest.Name}' has no readable game version; staying at the main menu.");
-                return;
-            }
             if (settings.LoggingEnabled)
             {
-                Log.Message($"[Save Options] Automatically loading '{latest.Name}'.");
+                Log.Message($"[Save Options] Automatically loading '{saveName}'.");
             }
             // Same as GameDataSaveLoader.CheckVersionAndLoadGame; the flag is set only once the load starts, after any mismatch dialog.
-            string saveName = Path.GetFileNameWithoutExtension(latest.Name);
-            PreLoadUtility.CheckVersionAndLoad(GenFilePaths.FilePathForSavedGame(saveName), ScribeMetaHeaderUtility.ScribeHeaderMode.Map, () =>
+            string name = saveName!;
+            PreLoadUtility.CheckVersionAndLoad(GenFilePaths.FilePathForSavedGame(name), ScribeMetaHeaderUtility.ScribeHeaderMode.Map, () =>
             {
                 settings.AutoLoadInProgress = true;
                 settings.Write();
-                GameDataSaveLoader.LoadGame(saveName);
+                GameDataSaveLoader.LoadGame(name);
             });
         }
         catch (Exception exception)
@@ -136,15 +134,46 @@ public static class AutoLoadLastSave
         }
     }
 
+    private static bool FindLatestSave()
+    {
+        FileInfo? latest;
+        try
+        {
+            latest = SavePolicies.LatestSave(GenFilePaths.AllSavedGameFiles);
+            if (latest == null)
+            {
+                Log.Message("[Save Options] No save found to load automatically.");
+                return false;
+            }
+            if (ScribeMetaHeaderUtility.GameVersionOf(latest).NullOrEmpty())
+            {
+                Log.Message($"[Save Options] '{latest.Name}' has no readable game version; staying at the main menu.");
+                return false;
+            }
+        }
+        catch (Exception exception)
+        {
+            Log.Warning($"[Save Options] Could not find the latest save to load automatically: {exception}");
+            return false;
+        }
+        saveName = Path.GetFileNameWithoutExtension(latest.Name);
+        return true;
+    }
+
     private static void DrawPrompt(int seconds)
     {
+        if (seconds != promptSeconds)
+        {
+            promptSeconds = seconds;
+            promptText = "SaveOptions_AutoLoadPrompt".Translate(saveName, seconds);
+        }
         Rect rect = new((UI.screenWidth - 520f) / 2f, UI.screenHeight - 150f, 520f, 90f);
         Widgets.DrawWindowBackground(rect);
         GameFont previousFont = Text.Font;
         TextAnchor previousAnchor = Text.Anchor;
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(rect.ContractedBy(12f), "SaveOptions_AutoLoadPrompt".Translate(seconds));
+        Widgets.Label(rect.ContractedBy(12f), promptText);
         Text.Font = previousFont;
         Text.Anchor = previousAnchor;
     }
