@@ -3,6 +3,7 @@
 [h2]Features[/h2]
 [list]
 [*][b]Save on negative events:[/b] Major threats and negative events save your colony to "Bad Event".
+[*][b]Save on neutral and positive events:[/b] Off by default. They save to "Neutral Event" and "Good Event", so they never overwrite a "Bad Event" save.
 [*][b]Save and quit:[/b] The quit buttons save under your colony's name first. Hold Alt to quit without saving.
 [*][b]Start save:[/b] Each new colony can be saved as "Start" once it has landed.
 [*][b]Quicksave:[/b] Ctrl+S saves to "Quicksave" and Ctrl+L loads it.

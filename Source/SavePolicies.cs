@@ -13,9 +13,14 @@ public static class SavePolicies
         .ThenBy(file => file.Name, StringComparer.OrdinalIgnoreCase)
         .FirstOrDefault();
 
-    public static string EventSaveName(string label, bool appendLabel)
+    public static string EventSaveName(EventKind kind, string label, bool appendLabel)
     {
-        const string baseName = "Bad Event";
+        string baseName = kind switch
+        {
+            EventKind.Positive => "Good Event",
+            EventKind.Neutral => "Neutral Event",
+            _ => "Bad Event"
+        };
         if (!appendLabel)
         {
             return baseName;

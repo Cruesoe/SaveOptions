@@ -10,13 +10,25 @@ public static class Patch_LetterStack_ReceiveLetter
 {
     public static void Postfix(LetterStack __instance, Letter let, int delayTicks)
     {
-        if (!SaveOptionsMod.Settings.SaveOnNegativeEvent || Current.ProgramState != ProgramState.Playing ||
+        if (KindOf(let.def) is not EventKind kind || !SaveOptionsMod.Settings.SavesOn(kind) || Current.ProgramState != ProgramState.Playing ||
             delayTicks > 0 || !__instance.LettersListForReading.Contains(let) ||
-            (let.def != LetterDefOf.ThreatBig && let.def != LetterDefOf.NegativeEvent) ||
             Patch_DamageWorker_AddInjury_FinalizeAndAddInjury.AddingInjury)
         {
             return;
         }
-        Current.Game?.GetComponent<NegativeEventSaver>()?.RequestSave(let);
+        Current.Game?.GetComponent<NegativeEventSaver>()?.RequestSave(let, kind);
+    }
+
+    private static EventKind? KindOf(LetterDef def)
+    {
+        if (def == LetterDefOf.ThreatBig || def == LetterDefOf.NegativeEvent)
+        {
+            return EventKind.Negative;
+        }
+        if (def == LetterDefOf.NeutralEvent)
+        {
+            return EventKind.Neutral;
+        }
+        return def == LetterDefOf.PositiveEvent ? EventKind.Positive : null;
     }
 }
