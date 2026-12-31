@@ -10,7 +10,7 @@
   </supportedVersions>
   <description>Save Options combines automatic saves on negative events, save-and-quit buttons, and automatic loading of your latest save. Each feature has its own toggle under Options - Mod options - Save Options.
 
-Negative events and major threats save to "Bad Event", with an adjustable cooldown and optional event names. Saves happen between ticks and wait while saving is temporarily disabled.
+Negative events and major threats save to "Bad Event", with an adjustable cooldown and optional event names. Neutral and positive events can save too, to "Neutral Event" and "Good Event"; both are off by default. Saves happen between ticks and wait while saving is temporarily disabled.
 
 Save and Quit saves under your colony's name before returning to the menu or exiting. Hold Alt to use the normal quit buttons. Commitment mode keeps its normal quit behavior. An optional "Start" save captures each new colony once its starting drop pods have landed.
 

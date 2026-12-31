@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../Source/EventKind.cs" Link="EventKind.cs" />
     <Compile Include="../Source/SavePolicies.cs" Link="SavePolicies.cs" />
     <Compile Include="../Source/SaveService.cs" Link="SaveService.cs" />
   </ItemGroup>

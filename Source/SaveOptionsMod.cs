@@ -23,11 +23,15 @@ public sealed class SaveOptionsMod : Mod
         list.Begin(inRect);
         list.CheckboxLabeled("SaveOptions_NegativeEvents".Translate(), ref Settings.SaveOnNegativeEvent,
             "SaveOptions_NegativeEventsTip".Translate());
+        list.CheckboxLabeled("SaveOptions_NeutralEvents".Translate(), ref Settings.SaveOnNeutralEvent,
+            "SaveOptions_NeutralEventsTip".Translate());
+        list.CheckboxLabeled("SaveOptions_PositiveEvents".Translate(), ref Settings.SaveOnPositiveEvent,
+            "SaveOptions_PositiveEventsTip".Translate());
         bool previousEnabled = GUI.enabled;
-        GUI.enabled = previousEnabled && Settings.SaveOnNegativeEvent;
+        GUI.enabled = previousEnabled && Settings.SavesOnAnyEvent;
         list.CheckboxLabeled("SaveOptions_AppendEventLabel".Translate(), ref Settings.AppendEventLabel,
             "SaveOptions_AppendEventLabelTip".Translate());
-        list.Label("SaveOptions_Cooldown".Translate(Settings.CooldownSeconds), tooltip: "SaveOptions_NegativeEventsRequired".Translate());
+        list.Label("SaveOptions_Cooldown".Translate(Settings.CooldownSeconds), tooltip: "SaveOptions_EventSaveRequired".Translate());
         Settings.CooldownSeconds = (int)list.Slider(Settings.CooldownSeconds, 1, 200);
         GUI.enabled = previousEnabled;
         list.GapLine();

@@ -6,6 +6,8 @@ namespace SaveOptions;
 public sealed class SaveOptionsSettings : ModSettings
 {
     public bool SaveOnNegativeEvent = true;
+    public bool SaveOnNeutralEvent;
+    public bool SaveOnPositiveEvent;
     public bool AppendEventLabel;
     public int CooldownSeconds = 30;
     public bool SaveAndQuit = true;
@@ -17,9 +19,20 @@ public sealed class SaveOptionsSettings : ModSettings
     public bool LoggingEnabled;
     public bool AutoLoadInProgress;
 
+    public bool SavesOnAnyEvent => SaveOnNegativeEvent || SaveOnNeutralEvent || SaveOnPositiveEvent;
+
+    public bool SavesOn(EventKind kind) => kind switch
+    {
+        EventKind.Positive => SaveOnPositiveEvent,
+        EventKind.Neutral => SaveOnNeutralEvent,
+        _ => SaveOnNegativeEvent
+    };
+
     public override void ExposeData()
     {
         Scribe_Values.Look(ref SaveOnNegativeEvent, "saveOnNegativeEvent", true);
+        Scribe_Values.Look(ref SaveOnNeutralEvent, "saveOnNeutralEvent", false);
+        Scribe_Values.Look(ref SaveOnPositiveEvent, "saveOnPositiveEvent", false);
         Scribe_Values.Look(ref AppendEventLabel, "appendEventLabel", false);
         Scribe_Values.Look(ref CooldownSeconds, "cooldownSeconds", 30);
         Scribe_Values.Look(ref SaveAndQuit, "saveAndQuit", true);

@@ -3,6 +3,7 @@
 [h2]Features[/h2]
 [list]
 [*][b]Save on negative events:[/b] Major threats and negative events save your colony to "Bad Event".
+[*][b]Save on neutral and positive events:[/b] Off by default. They save to "Neutral Event" and "Good Event", so they never overwrite a "Bad Event" save.
 [*][b]Save and quit:[/b] The quit buttons save under your colony's name first. Hold Alt to quit without saving.
 [*][b]Start save:[/b] Each new colony can be saved as "Start" once it has landed.
 [*][b]Quicksave:[/b] Ctrl+S saves to "Quicksave" and Ctrl+L loads it.
@@ -10,9 +11,11 @@
 [/list]
 
 [h2]Compatibility[/h2]
-Replaces Save on Negative Event, Save and Quit, Auto Load Last Save and RimSaves, so disable them when using this mod.
-Letters from Letter Permanent Injury don't trigger a negative-event save.
-Safe to add to an existing save.
+[list]
+[*]Replaces Save on Negative Event, Save and Quit, Auto Load Last Save and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1713367505]RimSaves[/url], so disable them when using this mod.
+[*]Letters from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2592535960]Letter Permanent Injury[/url] don't trigger event saves.
+[*]Safe to add to an existing save.
+[/list]
 
 [h2]Credits[/h2]
 Thanks to [b]aRandomKiwi[/b], whose RimSaves inspired the negative-event saves, and to [b]Auto Load Last Save[/b] for the idea behind automatic loading.
